@@ -15,3 +15,31 @@ RuntimeError: Could not find binary gpg2
 >>> gpg = gnupg.GPG("/usr/local/Cellar/gnupg2/2.0.20/bin/gpg2")
 >>>
 ```
+
+but now we have a `gpg` object [that we can toy around with](https://python-gnupg.readthedocs.org/en/latest/gnupg.html#gnupg-module). like [generating new pgp keys! and signing files!](https://python-gnupg.readthedocs.org/en/latest/gnupg.html#gnupg.GPG.gen_key)
+
+```python
+import gnupg
+import cStringIO
+
+gpg = gnupg.GPG("/usr/local/Cellar/gnupg2/2.0.20/bin/gpg2",homedir="secret_data")
+key_identity = {
+  'name_real': 'Authentication Test',
+  'name_email': 'test@example.com',
+  'expire_date': '2015-01-01',
+  'key_type': 'RSA',
+  'key_length': 4096,
+  'key_usage': '',
+  'subkey_type': 'RSA',
+  'subkey_length': 4096,
+  'subkey_usage': 'encrypt,sign,auth',
+  'passphrase': 'sekrit'
+}
+key_input = gpg.gen_key_input(**key_identity)
+key = gpg.gen_key(key_input)
+
+with open('README.md', 'rb') as f:
+  s = gpg.sign(data=f, default_key=key, passphrase="sekrit", clearsign=True, detach=True, binary=False)
+
+print s.data
+```
