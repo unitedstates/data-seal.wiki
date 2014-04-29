@@ -6,11 +6,41 @@ This project aims to provide agencies with a web-based interface to provide this
 
 Care should be taken to avoid misinterpreting *data integrity* as inclusive of *authentication*. Not only should a user have the ability to validate that data has not been tampered with since release, but a user must also have the ability to *authenticate* that given data was provably distributed by a given agency at some point in time (and not simply a well-constructed checksum collision).
 
----
+## In a nutshell
 
-## High-level needs
+A user, having downloaded public data from a government agency or a third-party (a news outlet, a library, or an open data portal), wants to verify that the data is legitimate -- untampered and *provably* released by said agency.
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+This service provides a "clearinghouse" system by which a user can upload a suspect file and determine it's legitimacy.
+
+Technical users and other organizations could also download the verification data (PGP signatures) and host them elsewhere, providing a distributed system and reducing the "single point of failure." The verification system utilizes [OpenPGP, a well-studied open cryptographic standard](https://tools.ietf.org/html/rfc4880).
+
+## Architecture
+
+A basic Django application, configured and integrated with [this fork of python-gnupg](https://pypi.python.org/pypi/gnupg), a wrapper around the `gnupg` command-line client. The gist:
+
+1. The website is configured with it's own PGP key at install-time, with some identifier like "Department of X Authentication.io". (Or, we could do keys attached to the admin user's identity, but I think a website-specific key is somewhat easier to manage.)
+2. When an admin uploads a file, the server will create a detached signature for that file and store it in the database.
+3. When a user uploads a file to test authenticity, the detached signature is checked against *their* uploaded version, not the version uploaded by the admin.
+4. Advanced users could download the detached signature and public key and do their own checks, too.
+
+### Security concerns
+
+We won't use our own login system. The Django framework has a [well-documented login system](https://docs.djangoproject.com/en/dev/topics/auth/passwords/), using the [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2)+SHA256 method for key strengthening (deliberately slowing down the rate at which a password can be hashed — and therefore brute forced, if a database leak occurs).
+
+A new PGP key will be generated for installations of this project. Existing keychains and keys should not be used, since the key data (and private key passwords) will not be strongly protected -- the PGP key password will be stored in the server's Django configuration, similar to how database passwords are handled in production. The PGP key **should** not have *encrypt* rights; it should only serve as a signing-only key. -- In fact, §2.5 of [RFC4880 (OpenPGP)](https://tools.ietf.org/html/rfc4880) speaks of “Signature-Only Applications,” in that “it is reasonable for there to be subset implementations that are non-conformant only in that they omit encryption.”
+
+### Architecture documentation
+
+* [[Workflows, Routes, and Views]] -- Some user workflow and URL documentation.
+* [[DataModel]] -- Data / database / object classes / backend upload behavior documentation.
+
+### Other notes
+
+* [[GPG in Python]] -- experiments with `python-gnupg`
+
+## Project requirements
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and "OPTIONAL" in this section are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 "Administrator" is an individual at an agency with "superuser" access to add/remove other administrator or employee accounts.  
 "Employee" represents an average agency user of the product, who may manage data files/documents available on the service.  
@@ -26,28 +56,11 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 * Advanced users **should** be able to retrieve [file hash](https://en.wikipedia.org/wiki/Checksum) information or PGP signatures (depending on final implementation details).
 * User uploads **should** be rate-limited based on IP address or other clustering mechanism, so that a flood of uploads does not cause the service to become overloaded due to excessive PGP signature checks or file hash/checksum checks.
 
-During installation: [TODO]
+[TODO] Requirements during installation:
 
 * The installing administrator **must** have a way of setting up initial administrator user account.
 
----
-
-## Architecture
-
-A basic Django application, configured and integrated with [this fork of python-gnupg](https://pypi.python.org/pypi/gnupg), a wrapper around the `gnupg` command-line client.
-
-The Django frameowrk has a [well-documented login system](https://docs.djangoproject.com/en/dev/topics/auth/passwords/), using the [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2)+SHA256 method for key strengthening (deliberately slowing down the rate at which a password can be hashed — and therefore brute forced).
-
-It is recommended that a new GPG key be generated for installations of this project. (In fact: this project should contain a "first time setup" wizard that shields all actual GnuPG complexity from an implementor of this project.)
-
-Some basic groundwork for "Phase 1" of the project:
-
-* [[DataModel]]
-* [[Workflows, Routes, and Views]]
-* [[GPG in Python]]
-
----
-
 ## Timeframe / Scope
 
-**Phase 1** represents the initial buildout of a minimum viable prototype, from April 28 through mid-May.
+* A **Prototype** will be produced from the initial buildout (*Phase 1*) from April 28 through late-May. This will be a minimum viable prototype, demonstrating the effectiveness of the PGP-based system architecture.
+* A **Beta** will hopefully occur during the summer (June-July), focusing on feedback received during the prototype phase, completing outstanding tasks, and otherwise polishing the rough edges of the project.
