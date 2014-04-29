@@ -6,6 +6,7 @@ A draft.
 **Document**
 
 Field | Django ModelField type | Description
+_ | _ | _
 name | CharField |
 slug | SlugField |
 description | TextField |
