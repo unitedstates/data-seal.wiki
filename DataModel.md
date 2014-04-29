@@ -1,5 +1,8 @@
 ## Database models
-A draft.
+
+A draft. In lieu of an actual ERD at this point, because this may very well be a one table app (at this prototype phase).
+
+---
 
 **User** -- Actually, just ignore this. We'll just use the [User class](https://docs.djangoproject.com/en/1.6/topics/auth/default/#user-objects) provided by [Django’s auth module](https://docs.djangoproject.com/en/1.6/topics/auth/).
 
