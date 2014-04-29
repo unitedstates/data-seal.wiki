@@ -20,7 +20,6 @@ but now we have a `gpg` object [that we can toy around with](https://python-gnup
 
 ```python
 import gnupg
-import cStringIO
 
 gpg = gnupg.GPG("/usr/local/Cellar/gnupg2/2.0.20/bin/gpg2",homedir="secret_data")
 key_identity = {
