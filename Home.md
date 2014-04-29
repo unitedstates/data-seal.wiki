@@ -10,11 +10,14 @@ Care should be taken to avoid misinterpreting *data integrity* as inclusive of *
 
 ## High-level needs
 
-* Users must be able to upload a data file to double-check that the file was actually released by the agency and has not been tampered with.
-* Advanced users should be able to retrieve [file hash](https://en.wikipedia.org/wiki/Checksum) information or PGP signatures (depending on final implementation details).
-* Administrators must be able to upload data files and provide metadata about said files.
-* Administrators must be able to edit file metadata and upload new versions of data files.
-* Administrators must be able to remove files from the service.
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+
+* Administrators **must** have some secure ability to log in to the service.
+* Administrators **must** be able to upload data files and provide metadata about said files.
+* Administrators **must** be able to edit file metadata and upload new versions of data files.
+* Administrators **must** be able to remove files from the service.
+* Users **must** be able to upload a data file to double-check that the file was actually released by the agency and has not been tampered with.
+* Advanced users **should** be able to retrieve [file hash](https://en.wikipedia.org/wiki/Checksum) information or PGP signatures (depending on final implementation details).
 
 ---
 
@@ -22,12 +25,20 @@ Care should be taken to avoid misinterpreting *data integrity* as inclusive of *
 
 A basic Django application, configured and integrated with [this fork of python-gnupg](https://pypi.python.org/pypi/gnupg), a wrapper around the `gnupg` command-line client.
 
+The Django frameowrk has a [well-documented login system](https://docs.djangoproject.com/en/dev/topics/auth/passwords/), using the [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2)+SHA256 method for key strengthening (deliberately slowing down the rate at which a password can be hashed — and therefore brute forced).
+
 It is recommended that a previously unused GPG key be used for installations of this project. (This project should eventually contain a "setup script" wrapper that shields all actual GnuPG complexity from an implementor of this project.)
 
 GnuPG private key material (which the authentication site instance uses to *authenticate* data in addition to provide *data integrity*
 
-Some basic sketchwork:
+Some basic groundwork for "Phase 1" of the project:
 
 * [[DataModel]]
 * [[Workflows, Routes, and Views]]
 * [[GPG in Python]]
+
+---
+
+## Timeframe / Scope
+
+**Phase 1** represents the initial buildout of a minimum viable prototype, from April 28 through mid-May.
