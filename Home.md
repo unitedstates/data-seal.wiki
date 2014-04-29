@@ -24,6 +24,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 * Administrators **must** have all access as employees
 * Users **must** be able to upload a data file to double-check that the file was actually released by the agency and has not been tampered with.
 * Advanced users **should** be able to retrieve [file hash](https://en.wikipedia.org/wiki/Checksum) information or PGP signatures (depending on final implementation details).
+* User uploads **should** be rate-limited based on IP address or other clustering mechanism, so that a flood of uploads does not cause the service to become overloaded due to excessive PGP signature checks or file hash/checksum checks.
 
 During installation: [TODO]
 
