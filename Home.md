@@ -29,6 +29,8 @@ We won't use our own login system. The Django framework has a [well-documented l
 
 A new PGP key will be generated for installations of this project. Existing keychains and keys should not be used, since the key data (and private key passwords) will not be strongly protected -- the PGP key password will be stored in the server's Django configuration, similar to how database passwords are handled in production. The PGP key **should** not have *encrypt* rights; it should only serve as a signing-only key. -- In fact, §2.5 of [RFC4880 (OpenPGP)](https://tools.ietf.org/html/rfc4880) speaks of “Signature-Only Applications,” in that “it is reasonable for there to be subset implementations that are non-conformant only in that they omit encryption.”
 
+The service should be deployed with enforced SSL/TLS according to the latest best practices. (See [here](https://www.ssllabs.com/projects/best-practices/) and [here](https://gist.github.com/mtigas/8601685#file-nginx-conf-L83-L141).) This is slightly outside of the scope of project development, but should be a requirement at install-time.
+
 ### Architecture documentation
 
 * [[Workflows, Routes, and Views]] -- Some user workflow and URL documentation.
