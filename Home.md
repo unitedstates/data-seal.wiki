@@ -30,3 +30,4 @@ Some basic sketchwork:
 
 * [[DataModel]]
 * [[Workflows, Routes, and Views]]
+* [[GPG in Python]]
