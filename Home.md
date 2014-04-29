@@ -12,12 +12,22 @@ Care should be taken to avoid misinterpreting *data integrity* as inclusive of *
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
-* Administrators **must** have some secure ability to log in to the service.
-* Administrators **must** be able to upload data files and provide metadata about said files.
-* Administrators **must** be able to edit file metadata and upload new versions of data files.
-* Administrators **must** be able to remove files from the service.
+"Administrator" is an individual at an agency with "superuser" access to add/remove other administrator or employee accounts.  
+"Employee" represents an average agency user of the product, who may manage data files/documents available on the service.  
+"Users" are normal, public visitors from the internet.
+
+* Employees **must** have some secure ability to log in to the service.
+* Employees **must** be able to upload data files and provide metadata about said files.
+* Employees **must** be able to edit file metadata and upload new versions of data files.
+* Employees **must** be able to remove files from the service.
+* Administrators **must** be able to add/remove/edit employee accounts
+* Administrators **must** have all access as employees
 * Users **must** be able to upload a data file to double-check that the file was actually released by the agency and has not been tampered with.
 * Advanced users **should** be able to retrieve [file hash](https://en.wikipedia.org/wiki/Checksum) information or PGP signatures (depending on final implementation details).
+
+During installation: [TODO]
+
+* The installing administrator **must** have a way of setting up initial administrator user account.
 
 ---
 
@@ -27,9 +37,7 @@ A basic Django application, configured and integrated with [this fork of python-
 
 The Django frameowrk has a [well-documented login system](https://docs.djangoproject.com/en/dev/topics/auth/passwords/), using the [PBKDF2](http://en.wikipedia.org/wiki/PBKDF2)+SHA256 method for key strengthening (deliberately slowing down the rate at which a password can be hashed — and therefore brute forced).
 
-It is recommended that a previously unused GPG key be used for installations of this project. (This project should eventually contain a "setup script" wrapper that shields all actual GnuPG complexity from an implementor of this project.)
-
-GnuPG private key material (which the authentication site instance uses to *authenticate* data in addition to provide *data integrity*
+It is recommended that a new GPG key be generated for installations of this project. (In fact: this project should contain a "first time setup" wizard that shields all actual GnuPG complexity from an implementor of this project.)
 
 Some basic groundwork for "Phase 1" of the project:
 
