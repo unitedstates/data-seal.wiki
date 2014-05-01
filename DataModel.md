@@ -14,8 +14,8 @@ A draft. In lieu of an actual ERD at this point, because this may very well be a
 | slug | SlugField | |
 | description | TextField | |
 | license | TextField | |
+| doc_file | FileField | file as stored in local filesystem (avoiding `file` because that's sometimes a reserved keyword) |
 | filename | CharField | base filename |
-| filepath | FileField | file as stored in local filesystem |
 | filesize | BigIntegerField | file size in bytes |
 | sha256 | CharField | sha256 checksum (as per `shasum -a 256` command) |
 | sha512 | CharField | as above, but based on the sha512 checksum |
