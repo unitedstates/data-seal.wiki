@@ -15,6 +15,8 @@ url | view | url state | description
 `^/upload/$` | "upload" | POST | Check file being uploaded
 `^/search/$` | "search" | Search known files (GET parameters)
 `^/file/<id>/$` | "file_detail" | | Info on given file (redirected here via `/upload/` or linked to via `/search/` result)
+`^/file/<id>/download/$` | "file_download" | | downloads the contents of the given file [`document.doc_file`](https://docs.djangoproject.com/en/1.7/ref/models/fields/#django.db.models.fields.files.FieldFile)
+`^/file/<id>/download/signature/$` | "file_signature" | | gpg signature for given file (downloads the contents of `document.gpgsig`
 `^/admin/$` | | Not Logged In | Login page
 `^/admin/.*` | | Not Logged In | Redirect to `/admin/`
 `^/admin/$` | | Logged In | List of documents in the system, other basic account management
@@ -45,4 +47,8 @@ Given an uploaded file (`uploaded_file`):
 * Given a matching file (`known_file`) or files in database, run `known_file.validate(uploaded_file)` (function name not yet final), which will run a GnuPG signature check between the `gpgsig` of `knownfile`, but checking signature validation against `uploaded_file`.
 * Return some sort of "verified"/"not verified but matches name or hash"/"unknown file" status
 
-(TODO rest of document)
+### search
+
+If there are no GET parameters, show the search box and some information about searching. (We're going to be searching filenames and hashes. Maybe other fields.)
+
+If there are GET parameters, we'll return a list of matching results. (probably use [`Document.objects.icontains`](https://docs.djangoproject.com/en/1.6/ref/models/querysets/#icontains) in lieu of a "real" fulltext search engine).
