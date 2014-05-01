@@ -27,7 +27,7 @@ url | view | url state | description
 
 Just a simple view that calls [`render`](https://docs.djangoproject.com/en/1.6/topics/http/shortcuts/) for the template for this index page.
 
-Page will have information on what this site is about, possibly expose widgets for search and upload.
+Page will have information on what this site is about; at this point, assume that we will have HTML forms for *both* `search` and `upload`.
 
 ### upload
 
