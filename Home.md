@@ -1,6 +1,6 @@
 This is a project of the [U.S. Open Data Institute](http://usodi.org/) to provide a system where open data released by governments can be authenticated by end users — whether or not the data was most recently downloaded from the official source.
 
-Government data releases need to abide by local laws (for example, the District of Columbia Official Code) and should also abide by the [Uniform Electronic Legal Material Act (UELMA)](http://www.uniformlaws.org/Act.aspx?title=Electronic+Legal+Material+Act). Part of the UELMA provisions state that “legal material be…authenticated, by providing a method to determine that it is unaltered”.
+Government data releases need to abide by local laws (for example, the District of Columbia Official Code) and should also abide by the [Uniform Electronic Legal Material Act (UELMA)](UELMA). Part of the UELMA provisions state that “legal material be…authenticated, by providing a method to determine that it is unaltered”.
 
 This project aims to provide agencies with a web-based interface to provide this functionality.
 
