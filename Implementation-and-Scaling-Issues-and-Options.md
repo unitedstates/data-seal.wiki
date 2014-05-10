@@ -10,4 +10,12 @@ Much can be said in favor of using GPG as a base technology to accomplish each o
 
 Some next steps for this project include implementing the Python library and code (https://pythonhosted.org/python-gnupg/) to establish where the signing keys are stored and how they are protected.  In addition, the implementation should confirm that a recommended version of SHA is used and identify where the resulting encrypted message digest is stored to verify that the same message digest results when the same legal materials are hashed using the relevant version of SHA on an independent system.
 
+It is noteworthy that the Colorado was the first state to enact UELMA (http://www.ncsl.org/research/telecommunications-and-information-technology/uniform-electronic-legal-material-legislation.aspx), given it has also established a very similar method to achieve simple yet secure electronic notarization.  The Colorado "Document Authentication Number" (DAN) is the basic design pattern for electronic notarization, and is defined in Colorado Regulation 8 CCR 1505-11 as follows: 
+
+". “Document authentication number” means a number issued by the Secretary of State that includes the 
+Secretary of State’s accounting system validation number issued to each notary upon 
+commissioning and a randomly generated number that when used together may constitute the 
+notary’s electronic signature and identify both the individual notary and the document to which the 
+document authentication number has been affixed." (http://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=3508&fileName=8%20CCR%201505-11)
+
 In addition, opportunities for governments that wish to use this approach to publish their public keys associated with signing keys is recommended.  For example, there may be a web page hosted by an umbrella group - or many groups - that bind the keys to the names of the publishing governments.  Whether block chains (as used by BitCoin but in a novel way tailored for transactions that constitute the act of signing legal materials by the authoritative government publisher). 
