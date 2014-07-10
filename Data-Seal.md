@@ -2,7 +2,7 @@ This is a project of the [U.S. Open Data Institute](http://usodi.org/) to provid
 
 Government data releases need to abide by local laws (for example, the District of Columbia Official Code) and should also abide by the [Uniform Electronic Legal Material Act (UELMA)](UELMA). Part of the UELMA provisions state that “legal material be…authenticated, by providing a method to determine that it is unaltered”.
 
-This project aims to provide agencies with a web-based interface to provide this functionality.
+Data Seal provides agencies with a web-based interface to provide this functionality.
 
 Care should be taken to avoid misinterpreting *data integrity* as inclusive of *authentication*. Not only should a user have the ability to validate that data has not been tampered with since release, but a user must also have the ability to *authenticate* that given data was provably distributed by a given agency at some point in time (and not simply a well-constructed checksum collision).
 
@@ -10,7 +10,7 @@ Care should be taken to avoid misinterpreting *data integrity* as inclusive of *
 
 A user, having downloaded public data from a government agency or a third-party (a news outlet, a library, or an open data portal), wants to verify that the data is legitimate -- untampered and *provably* released by said agency.
 
-This service provides a "clearinghouse" system by which a user can upload a suspect file and determine it's legitimacy.
+Data Seal provides a "clearinghouse" system by which a user can upload a suspect file and determine it's legitimacy.
 
 Technical users and other organizations could also download the verification data (PGP signatures) and host them elsewhere, providing a distributed system and reducing the "single point of failure." The verification system utilizes [OpenPGP, a well-studied open cryptographic standard](https://tools.ietf.org/html/rfc4880).
 
@@ -18,7 +18,7 @@ Technical users and other organizations could also download the verification dat
 
 A basic Django application, configured and integrated with [this fork of python-gnupg](https://pypi.python.org/pypi/gnupg), a wrapper around the `gnupg` command-line client. The gist:
 
-1. The website is configured with it's own PGP key at install-time, with some identifier like "Department of X Authentication.io". (Or, we could do keys attached to the admin user's identity, but I think a website-specific key is somewhat easier to manage.)
+1. The website is configured with its own PGP key at install time, with some identifier like "Department of X Authentication.io". (Or, we could do keys attached to the admin user's identity, but I think a website-specific key is somewhat easier to manage.)
 2. When an admin uploads a file, the server will create a detached signature for that file and store it in the database.
 3. When a user uploads a file to test authenticity, the detached signature is checked against *their* uploaded version, not the version uploaded by the admin.
 4. Advanced users could download the detached signature and public key and do their own checks, too.
@@ -29,7 +29,7 @@ We won't use our own login system. The Django framework has a [well-documented l
 
 A new PGP key will be generated for installations of this project. Existing keychains and keys should not be used, since the key data (and private key passwords) will not be strongly protected -- the PGP key password will be stored in the server's Django configuration, similar to how database passwords are handled in production. The PGP key **should** not have *encrypt* rights; it should only serve as a signing-only key. -- In fact, §2.5 of [RFC4880 (OpenPGP)](https://tools.ietf.org/html/rfc4880) speaks of “Signature-Only Applications,” in that “it is reasonable for there to be subset implementations that are non-conformant only in that they omit encryption.”
 
-The service should be deployed with enforced SSL/TLS according to the latest best practices. (See [here](https://www.ssllabs.com/projects/best-practices/) and [here](https://gist.github.com/mtigas/8601685#file-nginx-conf-L83-L141).) This is slightly outside of the scope of project development, but should be a requirement at install-time.
+Data Seal should be deployed with enforced SSL/TLS according to the latest best practices. (See [here](https://www.ssllabs.com/projects/best-practices/) and [here](https://gist.github.com/mtigas/8601685#file-nginx-conf-L83-L141).) This is slightly outside of the scope of project development, but should be a requirement at install-time.
 
 ### Architecture documentation
 
@@ -61,8 +61,3 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 [TODO] Requirements during installation:
 
 * The installing administrator **must** have a way of setting up initial administrator user account.
-
-## Timeframe / Scope
-
-* A **Prototype** will be produced from the initial buildout (*Phase 1*) from April 28 through late-May. This will be a minimum viable prototype, demonstrating the effectiveness of the PGP-based system architecture.
-* A **Beta** will hopefully occur during the summer (June-July), focusing on feedback received during the prototype phase, completing outstanding tasks, and otherwise polishing the rough edges of the project.
